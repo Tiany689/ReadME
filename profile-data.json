@@ -1,0 +1,116 @@
+{
+  "basicInfo": {
+    "name": "[您的姓名]",
+    "position": "[您的职位]",
+    "location": "[您的城市/国家]",
+    "email": "[您的邮箱]",
+    "website": "[您的网站]"
+  },
+  "about": "[在这里写一段简短的自我介绍，3-5句话描述您的背景、专长和兴趣]",
+  "skills": {
+    "programmingLanguages": [
+      {
+        "name": "[语言名称，如：Python]",
+        "level": 5
+      },
+      {
+        "name": "[语言名称，如：JavaScript]",
+        "level": 4
+      }
+    ],
+    "frontend": [
+      "[技术1，如：React]",
+      "[技术2，如：Vue.js]"
+    ],
+    "backend": [
+      "[技术1，如：Node.js]",
+      "[技术2，如：Django]"
+    ],
+    "devopsTools": [
+      "[工具1，如：Docker]",
+      "[工具2，如：Kubernetes]"
+    ]
+  },
+  "workExperience": [
+    {
+      "company": "[公司名称]",
+      "position": "[职位名称]",
+      "period": "[开始日期 - 结束日期]",
+      "responsibilities": [
+        "[职责1]",
+        "[职责2]"
+      ],
+      "achievements": [
+        "[成就1]"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "university": "[大学名称]",
+      "degree": "[学位]",
+      "major": "[专业]",
+      "graduationYear": "[毕业年份]",
+      "gpa": "[GPA（可选）]",
+      "courses": [
+        "[课程1]",
+        "[课程2]"
+      ],
+      "honors": [
+        "[荣誉/奖项]"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "[项目名称]",
+      "description": "[项目描述]",
+      "date": "[时间]",
+      "techStack": [
+        "[技术1]",
+        "[技术2]"
+      ],
+      "role": "[您的角色]",
+      "achievements": [
+        "[成果1]",
+        "[成果2]"
+      ],
+      "link": "[项目链接]"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "[认证名称]",
+      "date": "[获得日期]"
+    }
+  ],
+  "blog": {
+    "platform": "[博客平台，如：Medium, Dev.to]",
+    "articles": [
+      {
+        "title": "[文章标题]",
+        "link": "[文章链接]"
+      }
+    ]
+  },
+  "socialMedia": {
+    "github": "[您的GitHub用户名]",
+    "linkedin": "[您的LinkedIn链接]",
+    "twitter": "[您的Twitter]",
+    "website": "[您的个人网站]"
+  },
+  "interests": [
+    "[兴趣1]",
+    "[兴趣2]",
+    "[兴趣3]"
+  ],
+  "currentlyLearning": [
+    "[正在学习的技术1]",
+    "[正在学习的技术2]"
+  ],
+  "futureGoals": [
+    "[目标1]",
+    "[目标2]",
+    "[目标3]"
+  ]
+}

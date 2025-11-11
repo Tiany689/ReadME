@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[您的姓名] - 个人简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .header .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .header .contact-info a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .header .contact-info a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .about {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .skill-item {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        .experience-item, .project-item, .education-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-item h3, .project-item h3, .education-item h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .experience-item ul, .project-item ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+
+        .experience-item li, .project-item li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>[您的姓名]</h1>
+            <div class="subtitle">[您的职位]</div>
+            <div class="subtitle">📍 [您的所在地]</div>
+            <div class="contact-info">
+                <a href="mailto:[您的邮箱]">📧 邮箱</a>
+                <a href="[您的GitHub链接]" target="_blank">💻 GitHub</a>
+                <a href="[您的LinkedIn链接]" target="_blank">💼 LinkedIn</a>
+                <a href="[您的网站]" target="_blank">🌐 网站</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Usage Note -->
+            <div class="note">
+                <strong>📝 使用说明：</strong> 这是一个模板页面，请在代码中搜索并替换所有 <code>[占位符]</code> 内容。您可以直接编辑此HTML文件来填充您的个人信息。
+            </div>
+
+            <!-- About Section -->
+            <div class="section">
+                <h2>👨‍💻 关于我</h2>
+                <div class="about">
+                    <p>[在这里填写您的个人简介，3-5句话描述您的背景、专长和职业目标。例如：我是一名充满热情的软件开发者，专注于全栈开发和云计算。我喜欢学习新技术，解决复杂问题，并与团队协作创造有价值的产品。]</p>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section">
+                <h2>🛠️ 技能</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>编程语言</h3>
+                        <div class="skill-item">
+                            <span>[语言1，如：Python]</span>
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[语言2，如：JavaScript]</span>
+                            <span class="stars">⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[语言3，如：Java]</span>
+                            <span class="stars">⭐⭐⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>前端技术</h3>
+                        <div class="skill-item">
+                            <span>[技术1，如：React]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[技术2，如：Vue.js]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[技术3，如：TypeScript]</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>后端技术</h3>
+                        <div class="skill-item">
+                            <span>[技术1，如：Node.js]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[技术2，如：Django]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[技术3，如：MySQL]</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>DevOps & 工具</h3>
+                        <div class="skill-item">
+                            <span>[工具1，如：Docker]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[工具2，如：Git]</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>[工具3，如：AWS]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Experience Section -->
+            <div class="section">
+                <h2>💼 工作经验</h2>
+                <div class="experience-item">
+                    <h3>[公司名称]</h3>
+                    <div class="meta">[职位名称] | [开始日期 - 结束日期]</div>
+                    <ul>
+                        <li>[职责1：描述您的主要工作内容]</li>
+                        <li>[职责2：描述您完成的重要项目]</li>
+                        <li>[成就：量化您的工作成果]</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>[公司名称]</h3>
+                    <div class="meta">[职位名称] | [开始日期 - 结束日期]</div>
+                    <ul>
+                        <li>[职责1]</li>
+                        <li>[职责2]</li>
+                        <li>[成就]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="section">
+                <h2>🎓 教育背景</h2>
+                <div class="education-item">
+                    <h3>[大学名称]</h3>
+                    <div class="meta">[学位] - [专业] | [毕业年份]</div>
+                    <ul>
+                        <li>GPA: [X.XX/4.0]</li>
+                        <li>相关课程：[课程1, 课程2, 课程3]</li>
+                        <li>荣誉：[荣誉/奖项]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="section">
+                <h2>🚀 项目经验</h2>
+                <div class="project-item">
+                    <h3>[项目名称]</h3>
+                    <div class="meta">[项目描述] | [时间]</div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">[技术1]</span>
+                        <span class="tech-badge">[技术2]</span>
+                        <span class="tech-badge">[技术3]</span>
+                    </div>
+                    <ul>
+                        <li>角色：[您的角色]</li>
+                        <li>[成果1]</li>
+                        <li>[成果2]</li>
+                        <li>链接：<a href="[项目链接]" target="_blank">[项目链接]</a></li>
+                    </ul>
+                </div>
+
+                <div class="project-item">
+                    <h3>[项目名称]</h3>
+                    <div class="meta">[项目描述] | [时间]</div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">[技术1]</span>
+                        <span class="tech-badge">[技术2]</span>
+                    </div>
+                    <ul>
+                        <li>角色：[您的角色]</li>
+                        <li>[成果1]</li>
+                        <li>[成果2]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="section">
+                <h2>🏆 成就与认证</h2>
+                <div class="experience-item">
+                    <ul>
+                        <li>[认证1，如：AWS Certified Solutions Architect] - [获得日期]</li>
+                        <li>[认证2，如：Google Cloud Professional] - [获得日期]</li>
+                        <li>[奖项：如黑客马拉松获奖] - [获得日期]</li>
+                        <li>[开源贡献：如为XX项目贡献代码]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interests Section -->
+            <div class="section">
+                <h2>💡 兴趣爱好</h2>
+                <div class="about">
+                    <p>[爱好1，如：开源贡献] | [爱好2，如：技术写作] | [爱好3，如：摄影、旅行]</p>
+                </div>
+            </div>
+
+            <!-- Currently Learning Section -->
+            <div class="section">
+                <h2>📚 当前学习</h2>
+                <div class="about">
+                    <p>[正在学习的技术1，如：机器学习] | [正在学习的技术2，如：区块链开发] | [正在阅读的书籍]</p>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="section">
+                <h2>🌐 社交媒体</h2>
+                <div class="social-links">
+                    <a href="[您的GitHub链接]" class="social-btn" target="_blank">GitHub</a>
+                    <a href="[您的LinkedIn链接]" class="social-btn" target="_blank">LinkedIn</a>
+                    <a href="[您的Twitter链接]" class="social-btn" target="_blank">Twitter</a>
+                    <a href="[您的网站]" class="social-btn" target="_blank">个人网站</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with ❤️ by [您的名字]</p>
+            <p>Last Updated: [最后更新日期]</p>
+        </div>
+    </div>
+</body>
+</html>
